@@ -365,44 +365,62 @@
       return URL.createObjectURL(romBlob);
     }
 
-    // Load EmulatorJS loader.js with fallback mirrors.
-    function loadScriptWithFallback(urls) {
+    function loadScriptWithFallback(bases) {
       return new Promise((resolve, reject) => {
         const errors = [];
         let index = 0;
-
+    
         function tryNext() {
-          if (index >= urls.length) {
+          if (index >= bases.length) {
             reject(
               new Error(
-                "All EmulatorJS loader mirrors failed:\n\n" +
+                "All EmulatorJS mirrors failed:\n\n" +
                 errors.join("\n\n")
-              )
+                  )
             );
 
             return;
           }
+    
+          const base = bases[index++];
+          const url = base + "loader.js";
 
-          const url = urls[index++];
+          console.log(`Trying EmulatorJS mirror: ${base}`);
+    
+          // IMPORTANT:
+          // Change the data directory alongside the loader.
+          window.EJS_pathtodata = base;
+
+          // Remove any previous loader script.
+          document.querySelectorAll(
+            'script[data-emulator-loader]'
+          ).forEach(script => script.remove());
+    
           const script = document.createElement("script");
 
           script.src = url;
           script.async = true;
+          script.dataset.emulatorLoader = "true";
 
           script.onload = () => {
-            console.log("EmulatorJS loader loaded:", url);
-            resolve();
-          };
+            console.log("EmulatorJS loader loaded:", base);
+            resolve(base);
+        };
 
           script.onerror = () => {
-            errors.push(`${url}\n  Script failed to load.`);
+            console.warn("EmulatorJS mirror failed:", base);
+    
+            errors.push(
+              `${base}\n  Failed to load loader.js`
+            );
+    
             script.remove();
             tryNext();
           };
-
+    
           document.body.appendChild(script);
         }
-
+    
         tryNext();
       });
     }
@@ -445,27 +463,21 @@
           loadingOverlay.style.display = "none";
         };
 
-        const loaderUrls = loaderMirrors.map(
-          base => base + "loader.js"
+        const workingMirror = await loadScriptWithFallback(
+          loaderMirrors
         );
 
-        updateProgress(
-          97,
-          "Loading emulator...",
-          "Trying EmulatorJS loader mirrors."
-        );
-
-        await loadScriptWithFallback(loaderUrls);
-
-        updateProgress(
-          98,
-          "Initializing emulator...",
-          "Waiting for EmulatorJS to start the game."
-        );
-      } catch (error) {
-        showError(error);
-      }
-    }
+        console.log("Selected EmulatorJS mirror:", workingMirror);
+        
+                updateProgress(
+                  98,
+                  "Initializing emulator...",
+                  "Waiting for EmulatorJS to start the game."
+                );
+              } catch (error) {
+                showError(error);
+              }
+            }
 
     window.addEventListener("beforeunload", () => {
       if (mergedRomUrl) {
