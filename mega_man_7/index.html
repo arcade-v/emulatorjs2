@@ -10,6 +10,7 @@
             padding: 0;
             width: 100%;
             height: 100%;
+			background: transparent;
         }
 
         #game {
@@ -26,7 +27,7 @@
 <script>
     EJS_player = '#game';
     EJS_core = 'snes';
-    EJS_gameName = 'mega man 7';
+    EJS_gameName = 'mega_man_7';
     EJS_color = '#0064ff';
     EJS_startOnLoaded = true;
 
@@ -35,8 +36,29 @@
         'https://fastly.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
         'https://testingcf.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
         'https://gcore.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
-        'https://raw.githubusercontent.com/arcade-v/emulatorjs@main/main/emulator/',
-        'https://raw.githack.com/arcade-v/emulatorjs@main/main/emulator/'
+        'https://cachefly.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://test1.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://origin2.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://origin.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://quantil.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://testing.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://raw.githubusercontent.com/arcade-v/emulatorjs/main/emulator/',
+        'https://raw.githack.com/arcade-v/emulatorjs/main/emulator/',
+        'https://cdn.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://fastly.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://testingcf.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://gcore.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://cachefly.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://test1.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://origin2.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://origin.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://quantil.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://testing.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://raw.githubusercontent.com/a456pur/seraph/main/storage/emulatorjs/data/',
+        'https://raw.githack.com/a456pur/seraph/main/storage/emulatorjs/data/',
+        'https://cdn.emulatorjs.org/latest/data/',
+        'https://cdn.statically.io/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://cdn.statically.io/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/'
     ];
 
     const romMirrors = [
@@ -44,8 +66,15 @@
         'https://fastly.jsdelivr.net/gh/arcade-v/emulatorjs2@main/mega_man_7/content.zip',
         'https://testingcf.jsdelivr.net/gh/arcade-v/emulatorjs2@main/mega_man_7/content.zip',
         'https://gcore.jsdelivr.net/gh/arcade-v/emulatorjs2@main/mega_man_7/content.zip',
+        'https://cachefly.jsdelivr.net/gh/arcade-v/emulatorjs2@main/mega_man_7/content.zip',
+        'https://test1.jsdelivr.net/gh/arcade-v/emulatorjs2@main/mega_man_7/content.zip',
+        'https://origin2.jsdelivr.net/gh/arcade-v/emulatorjs2@main/mega_man_7/content.zip',
+        'https://origin.jsdelivr.net/gh/arcade-v/emulatorjs2@main/mega_man_7/content.zip',
+        'https://quantil.jsdelivr.net/gh/arcade-v/emulatorjs2@main/mega_man_7/content.zip',
+        'https://testing.jsdelivr.net/gh/arcade-v/emulatorjs2@main/mega_man_7/content.zip',
         'https://raw.githubusercontent.com/arcade-v/emulatorjs2/main/mega_man_7/content.zip',
-        'https://raw.githack.com/arcade-v/emulatorjs2/main/mega_man_7/content.zip'
+        'https://raw.githack.com/arcade-v/emulatorjs2/main/mega_man_7/content.zip',
+        'https://cdn.statically.io/gh/arcade-v/emulatorjs2@main/mega_man_7/content.zip'
     ];
 
     const gameElement = document.getElementById('game');

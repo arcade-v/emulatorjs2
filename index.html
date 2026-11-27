@@ -4,20 +4,60 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        html, body {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-			background: transparent;
-        }
 
-        #game {
-            width: 100%;
-            height: 100%;
-        }
-    </style>
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    html,
+    body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: transparent !important;
+    }
+
+    #game {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: transparent !important;
+    }
+
+    /* EmulatorJS containers */
+    #game,
+    #game > div,
+    #game > div > div,
+    #game canvas,
+    #game iframe {
+        background-color: transparent !important;
+    }
+
+    /* EmulatorJS player */
+    .game-container,
+    .emulator-container,
+    .ejs_parent,
+    .ejs_game,
+    .ejs_canvas,
+    .ejs_overlay,
+    .ejs_start_button {
+        background-color: transparent !important;
+    }
+
+    /* Keep the game canvas transparent */
+    canvas {
+        background: transparent !important;
+    }
+
+    /* Prevent loading overlays from adding a solid background */
+    #game .ejs_loading,
+    #game .ejs_loader {
+        background-color: transparent !important;
+    }
+</style>
 </head>
 <body>
     <div style="width:100%;height:100%;max-width:100%">
@@ -36,8 +76,29 @@
         'https://fastly.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
         'https://testingcf.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
         'https://gcore.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
-        'https://raw.githubusercontent.com/arcade-v/emulatorjs@main/main/emulator/',
-        'https://raw.githack.com/arcade-v/emulatorjs@main/main/emulator/'
+        'https://cachefly.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://test1.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://origin2.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://origin.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://quantil.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://testing.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://raw.githubusercontent.com/arcade-v/emulatorjs/main/emulator/',
+        'https://raw.githack.com/arcade-v/emulatorjs/main/emulator/',
+        'https://cdn.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://fastly.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://testingcf.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://gcore.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://cachefly.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://test1.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://origin2.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://origin.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://quantil.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://testing.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://raw.githubusercontent.com/a456pur/seraph/main/storage/emulatorjs/data/',
+        'https://raw.githack.com/a456pur/seraph/main/storage/emulatorjs/data/',
+        'https://cdn.emulatorjs.org/latest/data/',
+        'https://cdn.statically.io/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://cdn.statically.io/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/'
     ];
 
     const romMirrors = [
@@ -45,8 +106,15 @@
         'https://fastly.jsdelivr.net/gh/arcade-v/emulatorjs2@main/your-game-here/your-rom-here',
         'https://testingcf.jsdelivr.net/gh/arcade-v/emulatorjs2@main/your-game-here/your-rom-here',
         'https://gcore.jsdelivr.net/gh/arcade-v/emulatorjs2@main/your-game-here/your-rom-here',
+        'https://cachefly.jsdelivr.net/gh/arcade-v/emulatorjs2@main/your-game-here/your-rom-here',
+        'https://test1.jsdelivr.net/gh/arcade-v/emulatorjs2@main/your-game-here/your-rom-here',
+        'https://origin2.jsdelivr.net/gh/arcade-v/emulatorjs2@main/your-game-here/your-rom-here',
+        'https://origin.jsdelivr.net/gh/arcade-v/emulatorjs2@main/your-game-here/your-rom-here',
+        'https://quantil.jsdelivr.net/gh/arcade-v/emulatorjs2@main/your-game-here/your-rom-here',
+        'https://testing.jsdelivr.net/gh/arcade-v/emulatorjs2@main/your-game-here/your-rom-here',
         'https://raw.githubusercontent.com/arcade-v/emulatorjs2/main/your-game-here/your-rom-here',
-        'https://raw.githack.com/arcade-v/emulatorjs2/main/your-game-here/your-rom-here'
+        'https://raw.githack.com/arcade-v/emulatorjs2/main/your-game-here/your-rom-here',
+        'https://cdn.statically.io/gh/arcade-v/emulatorjs2@main/your-game-here/your-rom-here'
     ];
 
     const gameElement = document.getElementById('game');

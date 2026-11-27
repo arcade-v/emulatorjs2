@@ -14,7 +14,8 @@
       box-sizing: border-box;
     }
 
-    html, body {
+    html,
+    body {
       width: 100%;
       height: 100%;
       margin: 0;
@@ -33,6 +34,8 @@
     }
 
     #game {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       background: transparent;
@@ -88,6 +91,7 @@
       color: #ff6464;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
+      font-size: 13px;
     }
   </style>
 </head>
@@ -112,18 +116,15 @@
   </div>
 
   <script>
+    "use strict";
+
     const gameConfig = {
       core: "psx",
       name: "mega_man_8",
 
-      // Change these to match your repository.
       emulatorPath:
         "https://cdn.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/",
 
-      // ROM URL pattern:
-      // your-rom-here.part01
-      // your-rom-here.part02
-      // etc.
       rom: {
         url: "https://cdn.jsdelivr.net/gh/arcade-v/emulatorjs2@main/mega_man_8/content.chd",
         min: 1,
@@ -132,22 +133,51 @@
       }
     };
 
+
     const loaderMirrors = [
-      "https://cdn.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/",
-      "https://fastly.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/",
-      "https://testingcf.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/",
-      "https://gcore.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/",
-      "https://raw.githubusercontent.com/arcade-v/emulatorjs/main/main/emulator/",
-      "https://raw.githack.com/arcade-v/emulatorjs/main/main/emulator/"
+        'https://cdn.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://fastly.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://testingcf.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://gcore.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://cachefly.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://test1.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://origin2.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://origin.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://quantil.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://testing.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://raw.githubusercontent.com/arcade-v/emulatorjs/main/emulator/',
+        'https://raw.githack.com/arcade-v/emulatorjs/main/emulator/',
+        'https://cdn.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://fastly.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://testingcf.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://gcore.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://cachefly.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://test1.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://origin2.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://origin.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://quantil.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://testing.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://raw.githubusercontent.com/a456pur/seraph/main/storage/emulatorjs/data/',
+        'https://raw.githack.com/a456pur/seraph/main/storage/emulatorjs/data/',
+        'https://cdn.emulatorjs.org/latest/data/',
+        'https://cdn.statically.io/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://cdn.statically.io/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/'
     ];
 
     const romMirrors = [
-      "https://cdn.jsdelivr.net/gh/arcade-v/emulatorjs2@main/mega_man_8/content.chd",
-      "https://fastly.jsdelivr.net/gh/arcade-v/emulatorjs2@main/mega_man_8/content.chd",
-      "https://testingcf.jsdelivr.net/gh/arcade-v/emulatorjs2@main/mega_man_8/content.chd",
-      "https://gcore.jsdelivr.net/gh/arcade-v/emulatorjs2@main/mega_man_8/content.chd",
-      "https://raw.githubusercontent.com/arcade-v/emulatorjs2/main/mega_man_8/content.chd",
-      "https://raw.githack.com/arcade-v/emulatorjs2/main/ega_man_8/content.chd"
+        'https://cdn.jsdelivr.net/gh/arcade-v/emulatorjs2@main/mega_man_8/content.chd',
+        'https://fastly.jsdelivr.net/gh/arcade-v/emulatorjs2@main/mega_man_8/content.chd',
+        'https://testingcf.jsdelivr.net/gh/arcade-v/emulatorjs2@main/mega_man_8/content.chd',
+        'https://gcore.jsdelivr.net/gh/arcade-v/emulatorjs2@main/mega_man_8/content.chd',
+        'https://cachefly.jsdelivr.net/gh/arcade-v/emulatorjs2@main/mega_man_8/content.chd',
+        'https://test1.jsdelivr.net/gh/arcade-v/emulatorjs2@main/mega_man_8/content.chd',
+        'https://origin2.jsdelivr.net/gh/arcade-v/emulatorjs2@main/mega_man_8/content.chd',
+        'https://origin.jsdelivr.net/gh/arcade-v/emulatorjs2@main/mega_man_8/content.chd',
+        'https://quantil.jsdelivr.net/gh/arcade-v/emulatorjs2@main/mega_man_8/content.chd',
+        'https://testing.jsdelivr.net/gh/arcade-v/emulatorjs2@main/mega_man_8/content.chd',
+        'https://raw.githubusercontent.com/arcade-v/emulatorjs2/main/mega_man_8/content.chd',
+        'https://raw.githack.com/arcade-v/emulatorjs2/main/mega_man_8/content.chd',
+        'https://cdn.statically.io/gh/arcade-v/emulatorjs2@main/mega_man_8/content.chd'
     ];
 
     const progressElement =
@@ -181,15 +211,17 @@
     function showError(error) {
       console.error("Failed to start game:", error);
 
+      loadingOverlay.style.display = "flex";
       progressElement.textContent = "Failed to load game";
 
       detailElement.textContent =
-        "Check the URLs, repository paths, and browser console.";
+        "Check repository paths, part numbering, CORS permissions, and the browser console.";
 
       errorElement.textContent =
         error instanceof Error ? error.message : String(error);
     }
 
+    // Generate content.zip.part01 through content.zip.part21.
     function getParts(config) {
       if (
         !config ||
@@ -209,12 +241,14 @@
 
       for (let i = config.min; i <= config.max; i++) {
         const suffix = String(i).padStart(config.padding, "0");
+
         parts.push(`${config.url}.part${suffix}`);
       }
 
       return parts;
     }
 
+    // Convert a primary URL into equivalent mirror URLs.
     function getMirrorUrls(originalUrl, primaryUrl, mirrors) {
       const suffix = originalUrl.startsWith(primaryUrl)
         ? originalUrl.slice(primaryUrl.length)
@@ -224,7 +258,7 @@
         return [originalUrl];
       }
 
-      const urls = [];
+      const urls = [originalUrl];
 
       for (const mirror of mirrors) {
         const candidate = mirror + suffix;
@@ -234,13 +268,10 @@
         }
       }
 
-      if (!urls.includes(originalUrl)) {
-        urls.unshift(originalUrl);
-      }
-
       return urls;
     }
 
+    // Fetch one file, trying mirrors until one succeeds.
     async function fetchWithFallback(urls, label) {
       const errors = [];
 
@@ -262,6 +293,7 @@
             throw new Error("The response was empty.");
           }
 
+          // Reject common HTML error pages returned as successful responses.
           const contentType =
             response.headers.get("content-type") || "";
 
@@ -271,7 +303,7 @@
             .toLowerCase();
 
           if (
-            contentType.includes("text/html") ||
+            contentType.toLowerCase().includes("text/html") ||
             preview.startsWith("<!doctype html") ||
             preview.startsWith("<html")
           ) {
@@ -286,13 +318,12 @@
 
           return buffer;
         } catch (error) {
+          const message =
+            error instanceof Error ? error.message : String(error);
+
           console.warn(`Failed ${label}: ${url}`, error);
 
-          errors.push(
-            `${url}\n  ${
-              error instanceof Error ? error.message : String(error)
-            }`
-          );
+          errors.push(`${url}\n  ${message}`);
         }
       }
 
@@ -301,6 +332,7 @@
       );
     }
 
+    // Download every part in order and reconstruct the original ROM.
     async function mergeFiles(parts) {
       const buffers = [];
       let totalBytes = 0;
@@ -316,8 +348,8 @@
 
         updateProgress(
           (i / parts.length) * 90,
-          `Downloading ROM part ${i + 1}/${parts.length}...`,
-          `Downloaded ${(totalBytes / (1024 * 1024)).toFixed(2)} MB so far.`
+          `Downloading ROM part ${i + 1}/${parts.length}`,
+          `${(totalBytes / (1024 * 1024)).toFixed(2)} MB downloaded`
         );
 
         const buffer = await fetchWithFallback(
@@ -339,7 +371,11 @@
         throw new Error("The reconstructed ROM is empty.");
       }
 
-      updateProgress(95, "Reconstructing ROM...");
+      updateProgress(
+        95,
+        "Reconstructing ROM...",
+        `${(totalBytes / (1024 * 1024)).toFixed(2)} MB total`
+      );
 
       const romBlob = new Blob(buffers, {
         type: "application/octet-stream"
@@ -351,56 +387,82 @@
 
       console.log("ROM reconstructed successfully:", {
         parts: buffers.length,
-        bytes: romBlob.size
+        bytes: romBlob.size,
+        megabytes: (romBlob.size / (1024 * 1024)).toFixed(2)
       });
 
       return URL.createObjectURL(romBlob);
     }
 
-    function loadScriptWithFallback(urls) {
+    function loadScriptWithFallback(bases) {
       return new Promise((resolve, reject) => {
         const errors = [];
         let index = 0;
-
+    
         function tryNext() {
-          if (index >= urls.length) {
+          if (index >= bases.length) {
             reject(
               new Error(
-                "All EmulatorJS loader mirrors failed:\n\n" +
+                "All EmulatorJS mirrors failed:\n\n" +
                 errors.join("\n\n")
-              )
+                  )
             );
 
             return;
           }
+    
+          const base = bases[index++];
+          const url = base + "loader.js";
 
-          const url = urls[index++];
+          console.log(`Trying EmulatorJS mirror: ${base}`);
+    
+          // IMPORTANT:
+          // Change the data directory alongside the loader.
+          window.EJS_pathtodata = base;
+
+          // Remove any previous loader script.
+          document.querySelectorAll(
+            'script[data-emulator-loader]'
+          ).forEach(script => script.remove());
+    
           const script = document.createElement("script");
 
           script.src = url;
           script.async = true;
+          script.dataset.emulatorLoader = "true";
 
           script.onload = () => {
-            console.log("EmulatorJS loader loaded:", url);
-            resolve();
-          };
+            console.log("EmulatorJS loader loaded:", base);
+            resolve(base);
+        };
 
           script.onerror = () => {
-            errors.push(url);
+            console.warn("EmulatorJS mirror failed:", base);
+    
+            errors.push(
+              `${base}\n  Failed to load loader.js`
+            );
+    
             script.remove();
             tryNext();
           };
-
+    
           document.body.appendChild(script);
         }
-
+    
         tryNext();
       });
     }
 
     async function startGame() {
       try {
-        updateProgress(0, "Preparing ROM parts...");
+        errorElement.textContent = "";
+
+        updateProgress(
+          0,
+          "Preparing ROM parts...",
+          "Checking available mirrors."
+        );
 
         const parts = getParts(gameConfig.rom);
 
@@ -414,6 +476,7 @@
           "The ROM is ready. Initializing the emulator."
         );
 
+        // Configure EmulatorJS before loading loader.js.
         window.EJS_player = "#game";
         window.EJS_core = gameConfig.core;
         window.EJS_gameName = gameConfig.name;
@@ -424,24 +487,26 @@
 
         window.EJS_onGameStart = () => {
           updateProgress(100, "Game started!");
+
+          // Hide the overlay only after the game actually starts.
           loadingOverlay.style.display = "none";
         };
 
-        const loaderUrls = loaderMirrors.map(
-          base => base + "loader.js"
+        const workingMirror = await loadScriptWithFallback(
+          loaderMirrors
         );
 
-        await loadScriptWithFallback(loaderUrls);
-
-        updateProgress(
-          98,
-          "Initializing emulator...",
-          "Waiting for EmulatorJS to start the game."
-        );
-      } catch (error) {
-        showError(error);
-      }
-    }
+        console.log("Selected EmulatorJS mirror:", workingMirror);
+        
+                updateProgress(
+                  98,
+                  "Initializing emulator...",
+                  "Waiting for EmulatorJS to start the game."
+                );
+              } catch (error) {
+                showError(error);
+              }
+            }
 
     window.addEventListener("beforeunload", () => {
       if (mergedRomUrl) {
