@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    html,
+    body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: transparent !important;
+    }
+
+    #game {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: transparent !important;
+    }
+
+    /* EmulatorJS containers */
+    #game,
+    #game > div,
+    #game > div > div,
+    #game canvas,
+    #game iframe {
+        background-color: transparent !important;
+    }
+
+    /* EmulatorJS player */
+    .game-container,
+    .emulator-container,
+    .ejs_parent,
+    .ejs_game,
+    .ejs_canvas,
+    .ejs_overlay,
+    .ejs_start_button {
+        background-color: transparent !important;
+    }
+
+    /* Keep the game canvas transparent */
+    canvas {
+        background: transparent !important;
+    }
+
+    /* Prevent loading overlays from adding a solid background */
+    #game .ejs_loading,
+    #game .ejs_loader {
+        background-color: transparent !important;
+    }
+</style>
+</head>
+<body>
+    <div style="width:100%;height:100%;max-width:100%">
+        <div id="game"></div>
+    </div>
+
+<script>
+    EJS_player = '#game';
+    EJS_core = 'snes';
+    EJS_gameName = 'what_a_mario_world';
+    EJS_color = '#0064ff';
+    EJS_startOnLoaded = true;
+
+    const loaderMirrors = [
+        'https://cdn.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://fastly.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://testingcf.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://gcore.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://cachefly.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://test1.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://origin2.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://origin.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://quantil.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://testing.jsdelivr.net/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://raw.githubusercontent.com/arcade-v/emulatorjs/main/emulator/',
+        'https://raw.githack.com/arcade-v/emulatorjs/main/emulator/',
+        'https://cdn.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://fastly.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://testingcf.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://gcore.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://cachefly.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://test1.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://origin2.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://origin.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://quantil.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://testing.jsdelivr.net/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/',
+        'https://raw.githubusercontent.com/a456pur/seraph/main/storage/emulatorjs/data/',
+        'https://raw.githack.com/a456pur/seraph/main/storage/emulatorjs/data/',
+        'https://cdn.emulatorjs.org/latest/data/',
+        'https://cdn.statically.io/gh/arcade-v/emulatorjs@main/emulator/',
+        'https://cdn.statically.io/gh/a456pur/seraph@81f551ca0aa8e3d6018d32d8ac5904ac9bc78f76/storage/emulatorjs/data/'
+    ];
+
+    const romMirrors = [
+        'https://cdn.jsdelivr.net/gh/arcade-v/emulatorjs2@main/what_a_mario_world/content.smc',
+        'https://fastly.jsdelivr.net/gh/arcade-v/emulatorjs2@main/what_a_mario_world/content.smc',
+        'https://testingcf.jsdelivr.net/gh/arcade-v/emulatorjs2@main/what_a_mario_world/content.smc',
+        'https://gcore.jsdelivr.net/gh/arcade-v/emulatorjs2@main/what_a_mario_world/content.smc',
+        'https://cachefly.jsdelivr.net/gh/arcade-v/emulatorjs2@main/what_a_mario_world/content.smc',
+        'https://test1.jsdelivr.net/gh/arcade-v/emulatorjs2@main/what_a_mario_world/content.smc',
+        'https://origin2.jsdelivr.net/gh/arcade-v/emulatorjs2@main/what_a_mario_world/content.smc',
+        'https://origin.jsdelivr.net/gh/arcade-v/emulatorjs2@main/what_a_mario_world/content.smc',
+        'https://quantil.jsdelivr.net/gh/arcade-v/emulatorjs2@main/what_a_mario_world/content.smc',
+        'https://testing.jsdelivr.net/gh/arcade-v/emulatorjs2@main/what_a_mario_world/content.smc',
+        'https://raw.githubusercontent.com/arcade-v/emulatorjs2/main/what_a_mario_world/content.smc',
+        'https://raw.githack.com/arcade-v/emulatorjs2/main/what_a_mario_world/content.smc',
+        'https://cdn.statically.io/gh/arcade-v/emulatorjs2@main/what_a_mario_world/content.smc'
+    ];
+
+    const gameElement = document.getElementById('game');
+
+    function showError(message) {
+        gameElement.textContent = message;
+    }
+
+    // Check ROM mirrors in order.
+    async function findWorkingROM(urls) {
+        for (const url of urls) {
+            try {
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: { Range: 'bytes=0-0' },
+                    cache: 'no-store'
+                });
+
+                if (response.ok) {
+                    console.log('ROM mirror available:', url);
+                    return url;
+                }
+
+                console.warn('ROM mirror returned', response.status, url);
+            } catch (error) {
+                console.warn('ROM mirror failed:', url, error);
+            }
+        }
+
+        throw new Error('All ROM mirrors failed.');
+    }
+
+    // Try loading the EmulatorJS loader from each mirror.
+    function loadEmulatorLoader(index = 0) {
+        if (index >= loaderMirrors.length) {
+            console.error('All EmulatorJS loader mirrors failed.');
+            showError('Unable to load the emulator. Please refresh and try again.');
+            return;
+        }
+
+        const baseURL = loaderMirrors[index];
+        const script = document.createElement('script');
+
+        // Configure the selected mirror before loading the loader.
+        EJS_pathtodata = baseURL;
+        script.src = baseURL + 'loader.js';
+        script.async = true;
+
+        script.onload = () => {
+            console.log('EmulatorJS loader loaded:', script.src);
+        };
+
+        script.onerror = () => {
+            console.warn('Loader mirror failed:', script.src);
+            script.remove();
+            loadEmulatorLoader(index + 1);
+        };
+
+        document.head.appendChild(script);
+    }
+
+    // Find a ROM before starting EmulatorJS.
+    (async function initializeEmulator() {
+        try {
+            EJS_gameUrl = await findWorkingROM(romMirrors);
+            console.log('Selected ROM:', EJS_gameUrl);
+
+            loadEmulatorLoader();
+        } catch (error) {
+            console.error(error);
+            showError('Unable to find the ROM. Check your ROM URLs.');
+        }
+    })();
+</script>
+</body>
+</html>
